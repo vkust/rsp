@@ -36,7 +36,7 @@ if (!function_exists('app_asset_url')) {
         return $base . '/' . ltrim((string) $rel, '/');
     }
 }
-define('SCHOOL_SCHEDULE_VERSION', '2.19.7');
+define('SCHOOL_SCHEDULE_VERSION', '2.20.0');
 
 class SchoolSchedule {
     private $default_categories = array(
@@ -1312,12 +1312,46 @@ class SchoolSchedule {
         update_option('schedule_marquee_text', sanitize_textarea_field($_POST['marquee_text']));
         update_option('schedule_marquee_type', sanitize_text_field($_POST['marquee_type']));
         update_option('schedule_marquee_speed', absint($_POST['marquee_speed']));
-        update_option('schedule_marquee_text_color', sanitize_hex_color($_POST['marquee_text_color']));
-        update_option('schedule_marquee_bg_color', sanitize_hex_color($_POST['marquee_bg_color']));
+        $previous_text_color = (string) get_option('schedule_marquee_text_color', '#ffffff');
+        $previous_bg_color = (string) get_option('schedule_marquee_bg_color', '#3b82f6');
+        update_option(
+            'schedule_marquee_text_color',
+            $this->sanitize_marquee_color($_POST['marquee_text_color'] ?? '', $previous_text_color !== '' ? $previous_text_color : '#ffffff')
+        );
+        update_option(
+            'schedule_marquee_bg_color',
+            $this->sanitize_marquee_color($_POST['marquee_bg_color'] ?? '', $previous_bg_color !== '' ? $previous_bg_color : '#3b82f6')
+        );
         update_option('schedule_marquee_font_size', absint($_POST['marquee_font_size']));
 
         wp_redirect(add_query_arg(['page' => 'school-schedule', 'settings-updated' => 'true'], admin_url('admin.php')));
         exit;
+    }
+
+    /**
+     * Проверяет цвет для бегущей строки: HEX, RGB(A), HSL(A), имя цвета
+     * или var(--переменная) темы. Неизвестный формат заменяется запасным.
+     */
+    private function sanitize_marquee_color($value, $fallback = '#3b82f6') {
+        $value = trim((string) wp_unslash($value));
+
+        if ($value === '') {
+            return $fallback;
+        }
+        if (preg_match('/^var\(--[a-zA-Z0-9_-]+\)$/', $value)) {
+            return $value;
+        }
+        if (preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $value)) {
+            return $value;
+        }
+        if (preg_match('/^(rgb|rgba|hsl|hsla)\(\s*[0-9.,%\s\/+-]+\)$/i', $value)) {
+            return $value;
+        }
+        if (preg_match('/^[a-zA-Z]{3,20}$/', $value)) {
+            return strtolower($value);
+        }
+
+        return $fallback;
     }
 
     // Функция для вывода бегущей строки

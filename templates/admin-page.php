@@ -398,6 +398,66 @@
                 <input type="hidden" name="action" value="save_marquee_settings">
                 
                 <div class="marquee-settings">
+                    <?php
+                    $marquee_text_color = (string) get_option('schedule_marquee_text_color', '#ffffff');
+                    $marquee_bg_color = (string) get_option('schedule_marquee_bg_color', '#3b82f6');
+                    if ($marquee_text_color === '') {
+                        $marquee_text_color = '#ffffff';
+                    }
+                    if ($marquee_bg_color === '') {
+                        $marquee_bg_color = '#3b82f6';
+                    }
+
+                    // Готовые цвета: переменные фронтенд-темы и базовые нейтральные.
+                    $marquee_color_presets = [
+                        ['value' => 'var(--primary)', 'hex' => '#3b82f6', 'label' => 'Основной синий'],
+                        ['value' => 'var(--primary-dark)', 'hex' => '#2563eb', 'label' => 'Тёмно-синий'],
+                        ['value' => 'var(--primary-light)', 'hex' => '#60a5fa', 'label' => 'Светло-синий'],
+                        ['value' => 'var(--success)', 'hex' => '#22c55e', 'label' => 'Зелёный'],
+                        ['value' => 'var(--warning)', 'hex' => '#f59e0b', 'label' => 'Янтарный'],
+                        ['value' => 'var(--danger)', 'hex' => '#ef4444', 'label' => 'Красный'],
+                        ['value' => 'var(--secondary)', 'hex' => '#64748b', 'label' => 'Серый'],
+                        ['value' => '#ffffff', 'hex' => '#ffffff', 'label' => 'Белый'],
+                        ['value' => '#1d2327', 'hex' => '#1d2327', 'label' => 'Тёмный'],
+                        ['value' => 'transparent', 'hex' => '#f0f0f1', 'label' => 'Прозрачный'],
+                    ];
+
+                    $render_marquee_color_field = function ($id, $name, $label, $value) use ($marquee_color_presets) {
+                        $picker_value = preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? $value : '#3b82f6';
+                        ?>
+                        <div class="setting-row color-setting" data-color-field>
+                            <label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?>:</label>
+                            <div class="color-field">
+                                <div class="color-presets" role="group" aria-label="Готовые цвета">
+                                    <?php foreach ($marquee_color_presets as $preset): ?>
+                                        <button type="button"
+                                                class="color-swatch"
+                                                data-color="<?php echo esc_attr($preset['value']); ?>"
+                                                style="background: <?php echo esc_attr($preset['hex']); ?>"
+                                                aria-label="<?php echo esc_attr($preset['label'] . ': ' . $preset['value']); ?>"
+                                                title="<?php echo esc_attr($preset['label'] . ' — ' . $preset['value']); ?>"></button>
+                                    <?php endforeach; ?>
+                                </div>
+                                <div class="color-inputs">
+                                    <input type="color"
+                                           class="color-picker"
+                                           value="<?php echo esc_attr($picker_value); ?>"
+                                           aria-label="Палитра: <?php echo esc_attr($label); ?>">
+                                    <input type="text"
+                                           id="<?php echo esc_attr($id); ?>"
+                                           name="<?php echo esc_attr($name); ?>"
+                                           class="color-value"
+                                           value="<?php echo esc_attr($value); ?>"
+                                           spellcheck="false"
+                                           autocomplete="off"
+                                           placeholder="#3b82f6, rgb(59 130 246), hsl(217 91% 60%), var(--primary)">
+                                </div>
+                                <p class="color-hint">Готовый цвет, палитра или ручной ввод: HEX, RGB(A), HSL(A), имя цвета или <code>var(--переменная)</code>.</p>
+                            </div>
+                        </div>
+                        <?php
+                    };
+                    ?>
                     <div class="setting-row">
                         <label class="switch-label">
                             <span>Включить бегущую строку</span>
@@ -436,20 +496,18 @@
                                value="<?php echo esc_attr(get_option('schedule_marquee_speed', '30')); ?>">
                     </div>
                     
+                    <?php
+                    $render_marquee_color_field('marquee_text_color', 'marquee_text_color', 'Цвет текста', $marquee_text_color);
+                    $render_marquee_color_field('marquee_bg_color', 'marquee_bg_color', 'Цвет фона', $marquee_bg_color);
+                    ?>
+
                     <div class="setting-row">
-                        <label for="marquee_text_color">Цвет текста:</label>
-                        <input type="color" 
-                               id="marquee_text_color" 
-                               name="marquee_text_color" 
-                               value="<?php echo esc_attr(get_option('schedule_marquee_text_color', '#ffffff')); ?>">
-                    </div>
-                    
-                    <div class="setting-row">
-                        <label for="marquee_bg_color">Цвет фона:</label>
-                        <input type="color" 
-                               id="marquee_bg_color" 
-                               name="marquee_bg_color" 
-                               value="<?php echo esc_attr(get_option('schedule_marquee_bg_color', '#3b82f6')); ?>">
+                        <label>Предпросмотр:</label>
+                        <div class="marquee-preview" data-marquee-preview>
+                            <div class="marquee-preview-bar">
+                                <span data-marquee-preview-text>Так будет выглядеть бегущая строка</span>
+                            </div>
+                        </div>
                     </div>
                     
                     <div class="setting-row">
