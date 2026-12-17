@@ -66,21 +66,16 @@
     <?php endif; ?>
 
     <div class="card">
-        <h2>Загрузка расписания</h2>
-        <div class="upload-form">
-            <form method="POST" enctype="multipart/form-data" 
-                  action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <?php wp_nonce_field('schedule_upload', 'schedule_nonce'); ?>
-                <input type="hidden" name="action" value="upload_schedule">
-                <input type="file" name="schedule_file" accept=".xml" required>
-                <button type="submit" class="button button-primary">Загрузить</button>
-            </form>
-        </div>
-    </div>
+        <h2>Файлы расписания</h2>
+        <form class="upload-form" method="POST" enctype="multipart/form-data"
+              action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <?php wp_nonce_field('schedule_upload', 'schedule_nonce'); ?>
+            <input type="hidden" name="action" value="upload_schedule">
+            <input type="file" name="schedule_file" accept=".xml" required>
+            <button type="submit" class="button button-primary">Загрузить</button>
+        </form>
 
-    <?php if (!empty($files)): ?>
-    <div class="card">
-        <h2>Загруженные файлы</h2>
+        <?php if (!empty($files)): ?>
         <div class="file-list">
             <?php foreach(array_reverse($files) as $file): ?>
                 <div class="file-item <?php echo ($file === $schedule_file) ? 'active' : ''; ?>">
@@ -111,8 +106,8 @@
                 </div>
             <?php endforeach; ?>
         </div>
+        <?php endif; ?>
     </div>
-    <?php endif; ?>
 
     <?php if (!empty($schedule['subjects'])): ?>
     <div class="card">
@@ -128,10 +123,6 @@
             <form method="POST" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <?php wp_nonce_field('schedule_settings', 'schedule_nonce'); ?>
                 <input type="hidden" name="action" value="save_schedule_settings">
-
-                <div class="submit-wrapper top-submit">
-                    <button type="submit" class="button button-primary">Сохранить настройки</button>
-                </div>
 
                 <div class="category-settings">
                     <!-- Секция видимости категорий -->
@@ -173,6 +164,10 @@
                             <?php endforeach; ?>
                         </div>
                     </div>
+                </div>
+
+                <div class="submit-wrapper">
+                    <button type="submit" class="button button-primary">Сохранить настройки</button>
                 </div>
             </form>
         </div>
@@ -495,6 +490,16 @@
                                max="60" 
                                value="<?php echo esc_attr(get_option('schedule_marquee_speed', '30')); ?>">
                     </div>
+
+                    <div class="setting-row">
+                        <label for="marquee_font_size">Размер шрифта (px):</label>
+                        <input type="number" 
+                               id="marquee_font_size" 
+                               name="marquee_font_size" 
+                               min="12" 
+                               max="32" 
+                               value="<?php echo esc_attr(get_option('schedule_marquee_font_size', '16')); ?>">
+                    </div>
                     
                     <?php
                     $render_marquee_color_field('marquee_text_color', 'marquee_text_color', 'Цвет текста', $marquee_text_color);
@@ -508,16 +513,6 @@
                                 <span data-marquee-preview-text>Так будет выглядеть бегущая строка</span>
                             </div>
                         </div>
-                    </div>
-                    
-                    <div class="setting-row">
-                        <label for="marquee_font_size">Размер шрифта (px):</label>
-                        <input type="number" 
-                               id="marquee_font_size" 
-                               name="marquee_font_size" 
-                               min="12" 
-                               max="32" 
-                               value="<?php echo esc_attr(get_option('schedule_marquee_font_size', '16')); ?>">
                     </div>
                     
                     <div class="submit-wrapper">
@@ -545,6 +540,7 @@
                 <div class="banner-settings">
                     <!-- Настройки заголовка -->
                     <h3>Настройки заголовка</h3>
+                    <div class="banner-header-fields">
                     <div class="setting-row">
                         <label for="header_text">Текст заголовка:</label>
                         <input type="text" 
@@ -564,7 +560,10 @@
                             <option value="bottom" <?php selected(get_option('schedule_header_position'), 'bottom'); ?>>Снизу</option>
                         </select>
                     </div>
+                    </div>
 
+                    <div class="banner-columns">
+                    <div class="banner-column">
                     <!-- Настройки для обычной страницы -->
                     <h3>Настройки для обычной страницы</h3>
                     <div class="setting-row">
@@ -640,6 +639,8 @@
                                placeholder="https://example.com">
                     </div>
 
+                    </div>
+                    <div class="banner-column">
                     <!-- Настройки для панелей -->
                     <h3>Настройки для панелей</h3>
                     <div class="setting-row">
@@ -713,6 +714,8 @@
                                class="regular-text"
                                value="<?php echo esc_attr(get_option('schedule_qr_url_panel')); ?>"
                                placeholder="https://example.com">
+                    </div>
+                    </div>
                     </div>
 
                     <div class="submit-wrapper">
@@ -813,7 +816,7 @@
     </div>
 
     <div class="card">
-        <h2>Управление страницами</h2>
+        <h2>Публичные страницы</h2>
         <p>Публичные страницы приложения доступны по постоянным адресам:</p>
         <table class="list">
             <thead>

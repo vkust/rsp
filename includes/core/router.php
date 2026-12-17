@@ -222,28 +222,34 @@ class App_Router
 <style>
 :root { --blue:#2271b1; --dark:#1d2327; }
 * { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f0f0f1; color:#3c434a; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f0f0f1; color:#3c434a; font-size:14px; }
 .wrap-admin { display:flex; min-height:100vh; }
-.admin-nav { width:220px; background:var(--dark); color:#fff; flex-shrink:0; }
-.admin-nav .brand { display:flex; align-items:center; gap:10px; padding:16px; font-size:16px; font-weight:700; border-bottom:1px solid #3c434a; }
-.admin-nav a { display:flex; align-items:center; gap:10px; color:#c3c4c7; text-decoration:none; padding:10px 16px; }
+.admin-nav { width:210px; background:var(--dark); color:#fff; flex-shrink:0; }
+.admin-nav .brand { display:flex; align-items:center; gap:10px; padding:12px 14px; font-size:15px; font-weight:700; border-bottom:1px solid #3c434a; }
+.admin-nav a { display:flex; align-items:center; gap:9px; color:#c3c4c7; text-decoration:none; padding:8px 14px; font-size:13.5px; }
 .admin-nav a:hover, .admin-nav a.active { background:#2c3338; color:#72aee6; }
-.admin-nav-icon { width:20px; height:20px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; }
-.admin-nav-icon svg { width:18px; height:18px; display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
-.admin-body { flex:1; padding:20px 30px; overflow-x:auto; }
-.button { display:inline-block; padding:6px 14px; border-radius:3px; border:1px solid #2271b1; background:#f6f7f7; color:var(--blue); cursor:pointer; text-decoration:none; font-size:13px; }
+.admin-nav-icon { width:18px; height:18px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; }
+.admin-nav-icon svg { width:16px; height:16px; display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.admin-body { flex:1; min-width:0; padding:16px 24px 28px; overflow-x:auto; }
+.button { display:inline-block; padding:5px 12px; border-radius:3px; border:1px solid #2271b1; background:#f6f7f7; color:var(--blue); cursor:pointer; text-decoration:none; font-size:13px; line-height:1.5; }
 .button-primary { background:var(--blue); color:#fff; }
-.notice { padding:10px 14px; border-left:4px solid var(--blue); background:#fff; margin:0 0 16px; box-shadow:0 1px 1px rgba(0,0,0,.04); }
+.notice { padding:8px 12px; border-left:4px solid var(--blue); background:#fff; margin:0 0 10px; box-shadow:0 1px 1px rgba(0,0,0,.04); }
 .notice-error { border-left-color:#d63638; }
-.card { background:#fff; border:1px solid #c3c4c7; border-radius:4px; padding:18px 22px; margin-bottom:18px; }
-.card h2 { margin-top:0; font-size:17px; }
-input[type=text], input[type=password], input[type=url], input[type=number], textarea, select { padding:6px 8px; border:1px solid #8c8f94; border-radius:3px; font-size:14px; max-width:100%; }
+.card { background:#fff; border:1px solid #c3c4c7; border-radius:4px; padding:12px 16px; margin-bottom:10px; }
+.card h2 { margin:0 0 8px; font-size:15.5px; line-height:1.3; }
+input[type=text], input[type=password], input[type=url], input[type=number], textarea, select { padding:5px 8px; border:1px solid #8c8f94; border-radius:3px; font-size:13px; max-width:100%; }
 table.list { width:100%; border-collapse:collapse; background:#fff; }
-table.list th, table.list td { text-align:left; padding:8px 10px; border-bottom:1px solid #dcdcde; font-size:14px; }
-label { font-size:14px; }
-.form-table th { text-align:left; padding:10px 10px 10px 0; vertical-align:top; }
-.form-table td { padding:10px 0; }
-code { background:#f0f0f1; padding:2px 5px; border-radius:3px; }
+table.list th, table.list td { text-align:left; padding:6px 8px; border-bottom:1px solid #dcdcde; font-size:13px; }
+label { font-size:13px; }
+.form-table th { width:210px; text-align:left; padding:5px 12px 5px 0; vertical-align:top; font-size:13px; }
+.form-table td { padding:5px 0; }
+code { background:#f0f0f1; padding:2px 5px; border-radius:3px; font-size:12px; }
+@media (max-width:782px) {
+    .wrap-admin { flex-direction:column; }
+    .admin-nav { width:100%; display:flex; flex-wrap:wrap; align-items:center; }
+    .admin-nav .brand { width:100%; }
+    .admin-nav a { padding:7px 12px; }
+}
 </style>
 <?php app_print_favicon(); ?>
 <?php app_print_enqueue_styles(); ?>

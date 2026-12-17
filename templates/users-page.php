@@ -15,12 +15,12 @@ $new_username = isset($_GET['new_username']) ? (string) wp_unslash($_GET['new_us
 $new_display_name = isset($_GET['new_display_name']) ? (string) wp_unslash($_GET['new_display_name']) : '';
 $free_page_url = App_Config::site_url('free');
 ?>
-<div class="wrap">
+<div class="wrap users-page">
     <h1>Пользователи</h1>
-    <p class="description">
-        Учётные записи для входа в приложение. Администраторы получают полный доступ
-        к панели управления, пользователи с ролью «Просмотр» — только к закрытой
-        странице свободных учителей и кабинетов.
+    <p class="description users-page-intro">
+        Учётные записи для входа в приложение. «Администратор» получает полный доступ
+        к панели управления, «Просмотр» — только к закрытой странице свободных учителей
+        и кабинетов.
     </p>
 
     <?php if (isset($_GET['user-created'])): ?>
@@ -44,62 +44,45 @@ $free_page_url = App_Config::site_url('free');
                 <input type="hidden" name="action" value="update_app_user">
                 <input type="hidden" name="user_id" value="<?php echo (int) $edit_account->id; ?>">
 
-                <table class="form-table">
-                    <tbody>
-                        <tr>
-                            <th scope="row"><label for="edit_username">Логин</label></th>
-                            <td>
-                                <input type="text" id="edit_username" name="username" class="regular-text"
-                                       value="<?php echo esc_attr($edit_account->username); ?>" required>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><label for="edit_display_name">Отображаемое имя</label></th>
-                            <td>
-                                <input type="text" id="edit_display_name" name="display_name" class="regular-text"
-                                       value="<?php echo esc_attr($edit_account->display_name); ?>">
-                                <p class="description">Показывается на закрытой странице.</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><label for="edit_password">Новый пароль</label></th>
-                            <td>
-                                <input type="password" id="edit_password" name="password" class="regular-text"
-                                       autocomplete="new-password">
-                                <p class="description">Оставьте пустым, чтобы не менять пароль. Минимум 6 символов.</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><label for="edit_role">Роль</label></th>
-                            <td>
-                                <select id="edit_role" name="role">
-                                    <option value="viewer" <?php selected($edit_account->role, 'viewer'); ?>>Просмотр</option>
-                                    <option value="admin" <?php selected($edit_account->role, 'admin'); ?>>Администратор</option>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Доступ к свободным</th>
-                            <td>
-                                <label>
-                                    <input type="checkbox" name="can_view_free" value="1"
-                                           <?php checked((int) $edit_account->can_view_free, 1); ?>>
-                                    Разрешить страницу «Свободные учителя и кабинеты»
-                                </label>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Состояние</th>
-                            <td>
-                                <label>
-                                    <input type="checkbox" name="is_active" value="1"
-                                           <?php checked((int) $edit_account->is_active, 1); ?>>
-                                    Учётная запись активна
-                                </label>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="user-form-grid">
+                    <label class="field">
+                        <span>Логин</span>
+                        <input type="text" id="edit_username" name="username"
+                               value="<?php echo esc_attr($edit_account->username); ?>" required>
+                    </label>
+                    <label class="field">
+                        <span>Отображаемое имя</span>
+                        <input type="text" id="edit_display_name" name="display_name"
+                               value="<?php echo esc_attr($edit_account->display_name); ?>">
+                        <span class="description">Показывается на закрытой странице.</span>
+                    </label>
+                    <label class="field">
+                        <span>Новый пароль</span>
+                        <input type="password" id="edit_password" name="password" autocomplete="new-password">
+                        <span class="description">Оставьте пустым, чтобы не менять. Минимум 6 символов.</span>
+                    </label>
+                    <label class="field">
+                        <span>Роль</span>
+                        <select id="edit_role" name="role">
+                            <option value="viewer" <?php selected($edit_account->role, 'viewer'); ?>>Просмотр</option>
+                            <option value="admin" <?php selected($edit_account->role, 'admin'); ?>>Администратор</option>
+                        </select>
+                        <span class="description">«Администратор» получает полный доступ к панели управления.</span>
+                    </label>
+                </div>
+
+                <div class="user-form-checks">
+                    <label>
+                        <input type="checkbox" name="can_view_free" value="1"
+                               <?php checked((int) $edit_account->can_view_free, 1); ?>>
+                        Доступ к свободным учителям и кабинетам
+                    </label>
+                    <label>
+                        <input type="checkbox" name="is_active" value="1"
+                               <?php checked((int) $edit_account->is_active, 1); ?>>
+                        Учётная запись активна
+                    </label>
+                </div>
 
                 <p class="submit">
                     <button type="submit" class="button button-primary">Сохранить</button>
@@ -114,53 +97,41 @@ $free_page_url = App_Config::site_url('free');
                 <?php wp_nonce_field('app_users', 'app_users_nonce'); ?>
                 <input type="hidden" name="action" value="create_app_user">
 
-                <table class="form-table">
-                    <tbody>
-                        <tr>
-                            <th scope="row"><label for="new_username_field">Логин</label></th>
-                            <td>
-                                <input type="text" id="new_username_field" name="username" class="regular-text"
-                                       value="<?php echo esc_attr($new_username); ?>"
-                                       pattern="[A-Za-zА-Яа-яЁё0-9._@\-]{3,64}" required>
-                                <p class="description">3–64 символа: буквы, цифры, точка, дефис, подчёркивание или @.</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><label for="new_display_name_field">Отображаемое имя</label></th>
-                            <td>
-                                <input type="text" id="new_display_name_field" name="display_name" class="regular-text"
-                                       value="<?php echo esc_attr($new_display_name); ?>">
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><label for="new_password_field">Пароль</label></th>
-                            <td>
-                                <input type="password" id="new_password_field" name="password" class="regular-text"
-                                       autocomplete="new-password" required>
-                                <p class="description">Минимум 6 символов.</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><label for="new_role_field">Роль</label></th>
-                            <td>
-                                <select id="new_role_field" name="role">
-                                    <option value="viewer" selected>Просмотр</option>
-                                    <option value="admin">Администратор</option>
-                                </select>
-                                <p class="description">«Администратор» получает полный доступ к панели управления.</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Доступ к свободным</th>
-                            <td>
-                                <label>
-                                    <input type="checkbox" name="can_view_free" value="1" checked>
-                                    Разрешить страницу «Свободные учителя и кабинеты»
-                                </label>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="user-form-grid">
+                    <label class="field">
+                        <span>Логин</span>
+                        <input type="text" id="new_username_field" name="username"
+                               value="<?php echo esc_attr($new_username); ?>"
+                               pattern="[A-Za-zА-Яа-яЁё0-9._@\-]{3,64}" required>
+                        <span class="description">3–64 символа: буквы, цифры, точка, дефис, подчёркивание или @.</span>
+                    </label>
+                    <label class="field">
+                        <span>Отображаемое имя</span>
+                        <input type="text" id="new_display_name_field" name="display_name"
+                               value="<?php echo esc_attr($new_display_name); ?>">
+                    </label>
+                    <label class="field">
+                        <span>Пароль</span>
+                        <input type="password" id="new_password_field" name="password"
+                               autocomplete="new-password" required>
+                        <span class="description">Минимум 6 символов.</span>
+                    </label>
+                    <label class="field">
+                        <span>Роль</span>
+                        <select id="new_role_field" name="role">
+                            <option value="viewer" selected>Просмотр</option>
+                            <option value="admin">Администратор</option>
+                        </select>
+                        <span class="description">«Администратор» получает полный доступ к панели управления.</span>
+                    </label>
+                </div>
+
+                <div class="user-form-checks">
+                    <label>
+                        <input type="checkbox" name="can_view_free" value="1" checked>
+                        Доступ к свободным учителям и кабинетам
+                    </label>
+                </div>
 
                 <p class="submit">
                     <button type="submit" class="button button-primary">Создать пользователя</button>
@@ -172,7 +143,7 @@ $free_page_url = App_Config::site_url('free');
     <div class="card">
         <h2>Учётные записи</h2>
         <?php if (!$accounts): ?>
-            <p>Пока нет дополнительных пользователей. Вход администратора из <code>config.php</code> работает всегда.</p>
+            <p class="description" style="margin:0;">Пока нет дополнительных пользователей. Вход администратора из <code>config.php</code> работает всегда.</p>
         <?php else: ?>
             <table class="list">
                 <thead>
@@ -229,13 +200,13 @@ $free_page_url = App_Config::site_url('free');
         <?php endif; ?>
     </div>
 
-    <div class="card">
-        <h2>Закрытая страница</h2>
-        <p>
+    <details class="card admin-details">
+        <summary>Где открывается закрытая страница</summary>
+        <p style="margin:0;">
             Свободные учителя и кабинеты открываются по адресу
             <code><?php echo esc_html($free_page_url); ?></code>.
             Доступ есть у администраторов и у пользователей с включённой галочкой
             «Доступ к свободным». Остальные увидят форму входа.
         </p>
-    </div>
+    </details>
 </div>
