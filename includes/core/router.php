@@ -267,7 +267,7 @@ code { background:#f0f0f1; padding:2px 5px; border-radius:3px; font-size:12px; }
                 . esc_html($item['menu_title']) . '</a>';
         }
         ?>
-        <a href="<?= esc_url(App_Config::site_url('/')) ?>"><span class="admin-nav-icon"><?= $nav_icon_external ?></span>Открыть расписание</a>
+        <a href="<?= esc_url(App_Config::site_url('/')) ?>" target="_blank" rel="noopener"><span class="admin-nav-icon"><?= $nav_icon_external ?></span>Открыть расписание</a>
         <a href="<?= esc_url(App_Config::site_url('logout')) ?>"><span class="admin-nav-icon"><?= $nav_icon_logout ?></span>Выйти</a>
     </nav>
     <main class="admin-body">
